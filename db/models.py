@@ -1,6 +1,6 @@
 import uuid
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import Column, String, Text, ARRAY, TIMESTAMP, UniqueConstraint
+from sqlalchemy import Column, String, Text, ARRAY, TIMESTAMP, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import DeclarativeBase
 from config.settings import get_settings
@@ -26,5 +26,5 @@ class Paper(Base):
     url_pdf = Column(Text)
     categories = Column(ARRAY(Text))
     published_at = Column(TIMESTAMP(timezone=True), nullable=False)
-    ingested_at = Column(TIMESTAMP(timezone=True), server_default="NOW()")
+    ingested_at = Column(TIMESTAMP(timezone=True), server_default=text("NOW()"))
     embedding = Column(Vector(get_settings().ollama_embed_dim))

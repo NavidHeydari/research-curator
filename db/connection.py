@@ -1,18 +1,22 @@
 from contextlib import contextmanager
+from typing import Generator
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
+
 from config.settings import get_settings
+
+_engine = create_engine(get_settings().database_url)
+_SessionFactory = sessionmaker(bind=_engine)
 
 
 def get_engine():
-    return create_engine(get_settings().database_url)
+    return _engine
 
 
 @contextmanager
-def get_session() -> Session:
-    engine = get_engine()
-    SessionLocal = sessionmaker(bind=engine)
-    session = SessionLocal()
+def get_session() -> Generator[Session, None, None]:
+    session = _SessionFactory()
     try:
         yield session
         session.commit()
@@ -21,4 +25,3 @@ def get_session() -> Session:
         raise
     finally:
         session.close()
-        engine.dispose()
