@@ -1,0 +1,25 @@
+# Data fetching
+arxiv>=2.1.0
+httpx>=0.27.0
+
+# Database
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg2-binary>=2.9
+pgvector>=0.3.0
+
+# LlamaIndex (LLM orchestration)
+llama-index-core>=0.10.0
+llama-index-llms-ollama>=0.1.2
+
+# UI
+gradio>=4.0
+
+# Config
+pydantic-settings>=2.0
+python-dotenv>=1.0
+
+# Testing
+pytest>=8.0
+pytest-mock>=3.14
+respx>=0.21
