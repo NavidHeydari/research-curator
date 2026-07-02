@@ -16,12 +16,13 @@ class IndexerAgent:
 
     def index(self, papers: list[PaperData]) -> dict:
         stats = {"ingested": 0, "skipped": 0, "failed": 0}
-        Session = sessionmaker(bind=self._engine)
+        session_factory = sessionmaker(bind=self._engine)
 
-        with Session() as session:
+        with session_factory() as session:
             for paper in papers:
                 try:
-                    inserted = self._upsert(session, paper)
+                    with session.begin_nested():
+                        inserted = self._upsert(session, paper)
                     if inserted:
                         stats["ingested"] += 1
                     else:

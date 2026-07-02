@@ -56,5 +56,9 @@ class DigestAgent:
             "into a concise digest. For each paper write: title, one-sentence summary, and link.\n\n"
             f"{context}"
         )
-        response = self._llm.complete(prompt)
-        return str(response)
+        try:
+            response = self._llm.complete(prompt)
+            return str(response)
+        except Exception as exc:
+            logger.error("Digest LLM call failed: %s", exc)
+            raise
